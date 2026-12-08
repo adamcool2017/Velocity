@@ -348,24 +348,42 @@ function estimateRpm(now) {
 }
 
 function calculateSpeed(now, delta) {
-  let circumferenceInches = Math.PI * wheelDiameter;
+  const circumferenceInches = Math.PI * wheelDiameter;
+
   rawRpmValues.push(estimateRpm(now));
-  if(rawRpmValues.length > 5) rawRpmValues.shift();
 
-  let filteredRpm = median(rawRpmValues.filter(v => v!==0));
+  if (rawRpmValues.length > 5) {
+    rawRpmValues.shift();
+  }
 
-  if(filteredRpm < MIN_RPM) filteredRpm = 0;
+  const validRpmValues = rawRpmValues.filter(
+    v => Number.isFinite(v) && v > 0
+  );
 
-  let rawMph = (filteredRpm * circumferenceInches * 60) / 63360;
+  let filteredRpm = validRpmValues.length
+    ? median(validRpmValues)
+    : 0;
 
-  totalRotations += filteredRpm / 60 * delta;
+  if (!Number.isFinite(filteredRpm) || filteredRpm < MIN_RPM) {
+    filteredRpm = 0;
+  }
 
-  const timeConstant = rawMph > 0 ? SMOOTHING_TIME : STOP_SMOOTHING_TIME;
+  const rawMph =
+    (filteredRpm * circumferenceInches * 60) / 63360;
+
+  totalRotations += (filteredRpm / 60) * delta;
+
+  const timeConstant = rawMph > 0
+    ? SMOOTHING_TIME
+    : STOP_SMOOTHING_TIME;
+
   const alpha = 1 - Math.exp(-delta / timeConstant);
 
   smoothMph += (rawMph - smoothMph) * alpha;
 
-  if(smoothMph < 0.05) smoothMph = 0;
+  if (!Number.isFinite(smoothMph) || smoothMph < 0.05) {
+    smoothMph = 0;
+  }
 
   rpm = filteredRpm;
   mph = smoothMph;

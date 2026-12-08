@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VELOCITY - Bicycle Speedometer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>VELOCITY</h1>
+        <p>Bicycle Speedometer</p>
+    </header>
+
+    <main>
+        <section class="camera-section">
+            <h2>Live Camera</h2>
+
+            <div class="camera-box">
+                <video id="video" autoplay muted playsinline></video>
+                <canvas id="canvas"></canvas>
+            </div>
+
+            <p id="status">Camera is ready.</p>
+
+            <div class="buttons">
+                <button id="startButton">Start Camera</button>
+                <button id="pauseButton" disabled>Pause</button>
+            </div>
+        </section>
+
+        <section class="speed-section">
+            <h2>Speed</h2>
+
+            <div class="speed-grid">
+                <div class="speed-card">
+                    <span>MPH</span>
+                    <strong id="mph">0.0</strong>
+                </div>
+
+                <div class="speed-card">
+                    <span>KM/H</span>
+                    <strong id="kmh">0.0</strong>
+                </div>
+
+                <div class="speed-card">
+                    <span>RPM</span>
+                    <strong id="rpm">0.0</strong>
+                </div>
+
+                <div class="speed-card">
+                    <span>Rotations</span>
+                    <strong id="rotations">0</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="settings-section">
+            <h2>Settings</h2>
+
+            <label for="wheelSize">Wheel diameter (inches)</label>
+            <select id="wheelSize">
+                <option value="20">20 inches</option>
+                <option value="24">24 inches</option>
+                <option value="26">26 inches</option>
+                <option value="27">27 inches</option>
+                <option value="28">28 inches</option>
+                <option value="29">29 inches</option>
+            </select>
+
+            <label for="markerColor">Marker colour</label>
+            <select id="markerColor">
+                <option value="yellow">Yellow</option>
+                <option value="red">Red</option>
+                <option value="orange">Orange</option>
+                <option value="green">Green</option>
+                <option value="blue">Blue</option>
+            </select>
+
+            <p id="circumference">Circumference: --</p>
+        </section>
+    </main>
+
+    <footer>
+        VELOCITY Bicycle Speedometer
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

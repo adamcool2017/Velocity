@@ -1,0 +1,164 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    background: #10141d;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: #58e6a0;
+    font-size: 38px;
+    letter-spacing: 5px;
+    margin-bottom: 5px;
+}
+
+header p {
+    color: #aab3c5;
+}
+
+main {
+    max-width: 850px;
+    margin: auto;
+}
+
+section {
+    background: #1b2230;
+    border: 1px solid #303b4f;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    margin-top: 0;
+    color: #58e6a0;
+}
+
+.camera-box {
+    position: relative;
+    width: 100%;
+    background: #05070a;
+    border-radius: 10px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+}
+
+/* The actual camera picture is now visible. */
+#video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #05070a;
+}
+
+/* Detection canvas sits over the camera picture. */
+#canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#status {
+    color: #f5d76e;
+    text-align: center;
+    min-height: 24px;
+}
+
+.buttons {
+    display: flex;
+    gap: 12px;
+}
+
+button {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    background: #58e6a0;
+    color: #10141d;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.speed-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.speed-card {
+    background: #111925;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.speed-card span {
+    display: block;
+    color: #aab3c5;
+    margin-bottom: 10px;
+}
+
+.speed-card strong {
+    font-size: 32px;
+    color: #58e6a0;
+}
+
+label {
+    display: block;
+    margin: 16px 0 7px;
+}
+
+select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #46536a;
+    background: #111925;
+    color: white;
+    font-size: 16px;
+}
+
+#circumference {
+    color: #aab3c5;
+}
+
+footer {
+    text-align: center;
+    color: #78849a;
+    padding: 20px;
+}
+
+@media (max-width: 450px) {
+    body {
+        padding: 12px;
+    }
+
+    header h1 {
+        font-size: 30px;
+    }
+
+    .speed-card strong {
+        font-size: 26px;
+    }
+}

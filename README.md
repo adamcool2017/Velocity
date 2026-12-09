@@ -403,6 +403,8 @@ These are development ideas, not features currently guaranteed to be available.
 **Developer:** Adam Sayed Ali
 **Technologies:** HTML, CSS, and JavaScript
 **Hosting:** GitHub Pages
+Age: Born 2017
+
 
 Thank you for visiting VELOCITY!
 

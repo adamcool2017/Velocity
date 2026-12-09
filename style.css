@@ -1,0 +1,803 @@
+/* =========================================
+   VELOCITY — ENHANCED SPEED DASHBOARD
+========================================= */
+
+:root {
+    color-scheme: dark;
+
+    --bg: #0b1019;
+    --panel: #141d2b;
+    --card: #1b2738;
+    --card-light: #202f43;
+    --border: #2b3b51;
+
+    --accent: #65e6b2;
+    --accent-dark: #35b98b;
+    --blue: #63a4ff;
+
+    --text: #f2f6fc;
+    --muted: #9cabc0;
+
+    --danger: #ff6b75;
+    --warning: #ffc46b;
+
+    --radius: 18px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    background:
+        radial-gradient(circle at 50% 0%, #1b3040 0%, transparent 42%),
+        var(--bg);
+
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    line-height: 1.5;
+}
+
+/* MAIN PAGE */
+
+main {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 22px 20px 45px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    padding: 12px 4px 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+    margin: 0;
+    color: var(--accent);
+    font-size: clamp(27px, 5vw, 39px);
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+header p {
+    margin: 3px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.documentation-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px 16px;
+
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+
+    color: var(--text);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+
+    transition: 0.2s ease;
+}
+
+.documentation-button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    width: 100%;
+
+    background: linear-gradient(145deg, #172334, #111a28);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    padding: 20px;
+    box-shadow: 0 12px 35px #00000025;
+}
+
+section h2 {
+    margin: 0 0 16px;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.section-description {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* SECTION ORDER */
+
+.speed-section {
+    order: 1;
+}
+
+.camera-section {
+    order: 2;
+}
+
+.settings-section {
+    order: 3;
+}
+
+footer {
+    order: 4;
+}
+
+/* SPEED DASHBOARD */
+
+.speed-section {
+    text-align: center;
+}
+
+.speed-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 2fr 1fr;
+    grid-template-rows: 240px 155px;
+    gap: 15px;
+    align-items: stretch;
+}
+
+/* CARD POSITIONS */
+
+.speed-card:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.speed-card:nth-child(2) {
+    grid-column: 2;
+    grid-row: 1 / 3;
+}
+
+.speed-card:nth-child(3) {
+    grid-column: 3;
+    grid-row: 1;
+}
+
+.speed-card:nth-child(4) {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.wheel-visual-card {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+/* GENERAL SPEED CARD */
+
+.speed-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 0;
+    padding: 20px 12px;
+
+    background: linear-gradient(145deg, #202f43, #182536);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    transition: 0.2s ease;
+}
+
+.speed-card:hover {
+    border-color: #4e6b7b;
+    transform: translateY(-3px);
+}
+
+.speed-card h3 {
+    margin: 0 0 10px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.speed-card .value {
+    color: var(--text);
+    font-size: clamp(30px, 4vw, 42px);
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+}
+
+/* HUGE KM/H SPEEDOMETER */
+
+.speed-card:nth-child(2) {
+    min-height: 410px;
+    padding: 30px 15px;
+
+    background:
+        radial-gradient(circle at 50% 35%, #24574e, transparent 75%),
+        linear-gradient(145deg, #183d3b, #142c35);
+
+    border: 2px solid #3b8e78;
+
+    box-shadow:
+        0 0 40px #65e6b230,
+        inset 0 0 30px #65e6b210;
+}
+
+.speed-card:nth-child(2) h3 {
+    color: var(--accent);
+    font-size: 25px;
+    letter-spacing: 2px;
+}
+
+.speed-card:nth-child(2) .value {
+    color: var(--accent);
+    font-size: clamp(120px, 17vw, 165px);
+    line-height: 1;
+    text-shadow: 0 0 35px #65e6b277;
+}
+
+/* BIGGER MPH DISPLAY */
+
+.speed-card:nth-child(1) {
+    min-height: 240px;
+    padding: 22px 12px;
+
+    border: 2px solid #456caa;
+
+    background: linear-gradient(145deg, #1d3555, #172638);
+
+    box-shadow:
+        0 0 25px #63a4ff18,
+        inset 0 0 20px #63a4ff0b;
+}
+
+.speed-card:nth-child(1) h3 {
+    color: var(--blue);
+    font-size: 21px;
+    letter-spacing: 1.5px;
+}
+
+.speed-card:nth-child(1) .value {
+    color: var(--blue);
+    font-size: clamp(75px, 10vw, 105px);
+    line-height: 1;
+    text-shadow: 0 0 28px #63a4ff66;
+}
+
+/* RPM CARD */
+
+.speed-card:nth-child(3) {
+    min-height: 155px;
+    padding: 15px 10px;
+}
+
+.speed-card:nth-child(3) .value {
+    font-size: clamp(30px, 4vw, 42px);
+}
+
+/* ROTATIONS CARD */
+
+.speed-card:nth-child(4) {
+    min-height: 155px;
+}
+
+/* LIVE WHEEL CARD */
+
+.wheel-visual-card {
+    min-height: 155px;
+    padding: 12px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+
+    background: linear-gradient(145deg, #183d3b, #142c35);
+    border: 1px solid #3b8e78;
+    border-radius: 18px;
+
+    text-align: center;
+    transition: 0.2s ease;
+}
+
+.wheel-visual-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+}
+
+.wheel-visual-card h3 {
+    margin: 0;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* WHEEL IMAGE / SVG */
+
+.wheel-animation {
+    width: 75px;
+    height: 75px;
+    margin: 2px auto;
+}
+
+.wheel-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.wheel-animation.spinning .wheel-spokes {
+    animation: wheelSpin var(--wheel-duration, 2s) linear infinite;
+    transform-origin: 60px 60px;
+}
+
+@keyframes wheelSpin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* WHEEL COUNT */
+
+.wheel-turn-count {
+    color: var(--accent);
+    font-size: 23px;
+    font-weight: 900;
+    line-height: 1.1;
+}
+
+/* CAMERA SECTION */
+
+.camera-section {
+    text-align: center;
+}
+
+.camera-section h2 {
+    text-align: left;
+}
+
+.camera-box {
+    position: relative;
+    width: 100%;
+    max-width: 220px;
+    margin: 0 auto;
+
+    overflow: hidden;
+
+    background: #05080e;
+    border: 2px solid var(--border);
+    border-radius: 13px;
+
+    aspect-ratio: 4 / 3;
+}
+
+#video {
+    display: none !important;
+}
+
+#canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #05080e;
+}
+
+/* CAMERA STATUS */
+
+.camera-status {
+    display: inline-block;
+    margin-top: 13px;
+    padding: 8px 14px;
+
+    background: #202d3e;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* CAMERA BUTTONS */
+
+.camera-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+#startButton,
+#pauseButton {
+    min-width: 145px;
+    padding: 12px 20px;
+
+    border: 0;
+    border-radius: 11px;
+
+    font-size: 14px;
+    font-weight: 800;
+
+    transition: 0.2s ease;
+}
+
+#startButton {
+    background: var(--accent);
+    color: #071b15;
+}
+
+#startButton:hover:not(:disabled) {
+    background: #8af2cb;
+    transform: translateY(-2px);
+}
+
+#pauseButton {
+    background: var(--card-light);
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+#pauseButton:hover:not(:disabled) {
+    border-color: var(--accent);
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* SETTINGS */
+
+.settings-section h2 {
+    margin-bottom: 18px;
+}
+
+.settings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.setting-card {
+    padding: 15px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+
+.setting-card label,
+.settings-section label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+select {
+    width: 100%;
+    min-height: 43px;
+    padding: 10px 12px;
+
+    background: #101a28;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+
+    outline: none;
+    cursor: pointer;
+}
+
+select:focus {
+    border-color: var(--accent);
+}
+
+#circumference {
+    display: block;
+    margin-top: 15px;
+    padding: 12px;
+
+    background: #101a28;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 800;
+    text-align: center;
+}
+
+/* DOCUMENTATION MODAL */
+
+.documentation-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: #000000b8;
+    backdrop-filter: blur(8px);
+}
+
+.documentation-modal.open {
+    display: flex;
+}
+
+.documentation-content {
+    width: 100%;
+    max-width: 750px;
+    max-height: 85vh;
+    overflow-y: auto;
+
+    padding: 25px;
+
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    box-shadow: 0 20px 70px #0009;
+}
+
+.documentation-content h2 {
+    color: var(--accent);
+}
+
+.documentation-content p,
+.documentation-content li {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 20px 10px;
+    border-top: 1px solid var(--border);
+
+    color: var(--muted);
+    text-align: center;
+    font-size: 12px;
+}
+
+footer strong {
+    color: var(--accent);
+}
+
+/* TABLET */
+
+@media (max-width: 700px) {
+
+    main {
+        padding: 15px 12px 30px;
+        gap: 17px;
+    }
+
+    section {
+        padding: 16px;
+    }
+
+    .speed-grid {
+        grid-template-columns: 1.2fr 1.7fr 1fr;
+        grid-template-rows: 185px 135px;
+        gap: 8px;
+    }
+
+    .speed-card {
+        padding: 12px 5px;
+    }
+
+    .speed-card:nth-child(2) {
+        min-height: 328px;
+    }
+
+    .speed-card:nth-child(2) h3 {
+        font-size: 18px;
+    }
+
+    .speed-card:nth-child(2) .value {
+        font-size: clamp(75px, 13vw, 110px);
+    }
+
+    .speed-card:nth-child(1) {
+        min-height: 185px;
+    }
+
+    .speed-card:nth-child(1) h3 {
+        font-size: 16px;
+    }
+
+    .speed-card:nth-child(1) .value {
+        font-size: clamp(48px, 9vw, 70px);
+    }
+
+    .speed-card:nth-child(3),
+    .speed-card:nth-child(4),
+    .wheel-visual-card {
+        min-height: 135px;
+    }
+
+    .wheel-animation {
+        width: 65px;
+        height: 65px;
+    }
+
+    .camera-box {
+        max-width: 190px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+
+    main {
+        padding: 12px 10px 25px;
+    }
+
+    header {
+        align-items: flex-start;
+    }
+
+    header h1 {
+        font-size: 29px;
+    }
+
+    .documentation-button {
+        width: 100%;
+    }
+
+    section {
+        padding: 14px;
+        border-radius: 14px;
+    }
+
+    .speed-grid {
+        grid-template-columns: 1fr 1.5fr;
+        grid-template-rows: 170px 120px 120px;
+        gap: 8px;
+    }
+
+    /* MOBILE CARD POSITIONS */
+
+    .speed-card:nth-child(1) {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .speed-card:nth-child(2) {
+        grid-column: 2;
+        grid-row: 1 / 4;
+        min-height: 0;
+    }
+
+    .speed-card:nth-child(3) {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .speed-card:nth-child(4) {
+        grid-column: 1;
+        grid-row: 3;
+    }
+
+    .wheel-visual-card {
+        grid-column: 1 / 3;
+        grid-row: 4;
+        min-height: 140px;
+    }
+
+    .speed-card {
+        min-height: 0;
+        padding: 12px 5px;
+    }
+
+    .speed-card h3 {
+        font-size: 11px;
+        letter-spacing: 0.5px;
+    }
+
+    .speed-card .value {
+        font-size: 28px;
+    }
+
+    .speed-card:nth-child(2) h3 {
+        font-size: 17px;
+    }
+
+    .speed-card:nth-child(2) .value {
+        font-size: 78px;
+    }
+
+    .speed-card:nth-child(1) h3 {
+        font-size: 15px;
+    }
+
+    .speed-card:nth-child(1) .value {
+        font-size: 52px;
+    }
+
+    .wheel-animation {
+        width: 65px;
+        height: 65px;
+    }
+
+    .camera-box {
+        max-width: 160px;
+    }
+
+    .camera-controls {
+        flex-direction: column;
+    }
+
+    #startButton,
+    #pauseButton {
+        width: 100%;
+    }
+
+    .settings-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ACCESSIBILITY */
+
+button:focus-visible,
+select:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+::selection {
+    background: var(--accent);
+    color: #071b15;
+}

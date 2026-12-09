@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VELOCITY - Bicycle Speedometer</title>
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css?v=6">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+        <header>
+            <div class="logo-area">
+                <h1>VELOCITY</h1>
+                <p>Your speed. Your journey.</p>
+            </div>
+
+            <a
+                href="https://github.com/adamcool2017/Velocity#readme"
+                class="docs-link"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                📖 Documentation
+            </a>
+        </header>
+
+        <main>
+
+            <!-- LIVE PERFORMANCE -->
+            <section class="section">
+
+                <h2 class="section-title">Live Performance</h2>
+
+                <div class="speed-grid">
+
+                    <!-- MPH -->
+                    <div class="speed-card">
+                        <span class="card-label">MPH</span>
+                        <div class="speed-value" id="mph">0.0</div>
+                        <span class="card-description">
+                            Miles per hour
+                        </span>
+                    </div>
+
+                    <!-- KM/H -->
+                    <div class="speed-card">
+                        <span class="card-label">KM/H</span>
+                        <div class="speed-value" id="kmh">0.0</div>
+                        <span class="card-description">
+                            Kilometres per hour
+                        </span>
+                    </div>
+
+                    <!-- RPM -->
+                    <div class="speed-card">
+                        <span class="card-label">RPM</span>
+                        <div class="speed-value" id="rpm">0</div>
+                        <span class="card-description">
+                            Wheel rotations per minute
+                        </span>
+                    </div>
+
+                    <!-- TOTAL ROTATIONS -->
+                    <div class="speed-card">
+                        <span class="card-label">ROTATIONS</span>
+                        <div class="speed-value" id="rotations">0</div>
+                        <span class="card-description">
+                            Total wheel rotations
+                        </span>
+                    </div>
+
+                    <!-- REALISTIC LIVE WHEEL -->
+                    <div class="live-wheel-display">
+                        <img
+                            src="wheel.png"
+                            alt="Realistic bicycle wheel"
+                            id="wheelImage"
+                            class="wheel-image"
+                        >
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- CAMERA TRACKING -->
+            <section class="section">
+
+                <h2 class="section-title">Wheel Tracking</h2>
+
+                <div class="camera-container">
+
+                    <video
+                        id="video"
+                        autoplay
+                        playsinline
+                        muted
+                    ></video>
+
+                    <canvas id="canvas"></canvas>
+
+                </div>
+
+                <div class="camera-controls">
+
+                    <button id="startButton" type="button">
+                        Start Tracking
+                    </button>
+
+                    <button id="pauseButton" type="button" disabled>
+                        Pause
+                    </button>
+
+                </div>
+
+                <p id="cameraStatus">
+                    Camera stopped
+                </p>
+
+            </section>
+
+            <!-- SETTINGS -->
+            <section class="section">
+
+                <h2 class="section-title">Settings</h2>
+
+                <div class="settings-container">
+
+                    <!-- WHEEL SIZE -->
+                    <div class="setting-card">
+
+                        <label for="wheelSize">
+                            Wheel Size
+                        </label>
+
+                        <select id="wheelSize">
+                            <option value="20">20 inches</option>
+                            <option value="24">24 inches</option>
+                            <option value="26">26 inches</option>
+                            <option value="27.5">27.5 inches</option>
+                            <option value="29" selected>29 inches</option>
+                        </select>
+
+                    </div>
+
+                    <!-- MARKER COLOUR -->
+                    <div class="setting-card">
+
+                        <label for="markerColor">
+                            Marker Colour
+                        </label>
+
+                        <select id="markerColor">
+                            <option value="red">Red</option>
+                            <option value="green">Green</option>
+                            <option value="blue">Blue</option>
+                            <option value="yellow">Yellow</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <!-- WHEEL CIRCUMFERENCE -->
+                <div class="setting-card">
+                    <span class="card-label">
+                        Wheel circumference
+                    </span>
+
+                    <strong id="circumference">
+                        —
+                    </strong>
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer>
+            <p>VELOCITY · Your speed. Your journey.</p>
+            <p>Made with Python and JavaScript</p>
+        </footer>
+
+    </div>
+
+    <!-- APPLICATION JAVASCRIPT -->
+    <script src="app.js"></script>
+
+</body>
+</html>

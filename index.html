@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VELOCITY - Bicycle Speedometer</title>
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header-content">
+            <div>
+                <h1>VELOCITY</h1>
+                <p class="subtitle">Your speed. Your journey.</p>
+            </div>
+
+            <a href="README.md" class="documentation-button">
+                📖 Documentation
+            </a>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- LIVE SPEED MEASUREMENTS -->
+        <section class="speed-section">
+
+            <div class="section-heading">
+                <h2>Live Performance</h2>
+                <span class="live-indicator">● LIVE</span>
+            </div>
+
+            <div class="speed-grid">
+
+                <div class="speed-card">
+                    <span class="card-label">MPH</span>
+                    <div class="speed-value" id="mph">0.0</div>
+                    <span class="card-description">Miles per hour</span>
+                </div>
+
+                <div class="speed-card">
+                    <span class="card-label">KM/H</span>
+                    <div class="speed-value" id="kmh">0.0</div>
+                    <span class="card-description">Kilometres per hour</span>
+                </div>
+
+                <div class="speed-card">
+                    <span class="card-label">RPM</span>
+                    <div class="speed-value" id="rpm">0</div>
+                    <span class="card-description">Wheel rotations per minute</span>
+                </div>
+
+                <div class="speed-card">
+                    <span class="card-label">ROTATIONS</span>
+                    <div class="speed-value" id="rotations">0</div>
+                    <span class="card-description">Total wheel rotations</span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CAMERA TRACKING -->
+        <section class="camera-section">
+
+            <div class="section-heading">
+                <h2>Wheel Tracking</h2>
+                <span class="camera-status" id="cameraStatus">
+                    Camera stopped
+                </span>
+            </div>
+
+            <div class="camera-container">
+                <video id="video" autoplay playsinline muted></video>
+                <canvas id="canvas"></canvas>
+            </div>
+
+            <div class="camera-controls">
+                <button id="startButton" type="button">
+                    Start Tracking
+                </button>
+
+                <button id="pauseButton" type="button">
+                    Pause
+                </button>
+            </div>
+
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="settings-section">
+
+            <div class="section-heading">
+                <h2>Settings</h2>
+            </div>
+
+            <div class="settings-grid">
+
+                <div class="setting-card">
+                    <label for="wheelSize">Wheel Size</label>
+
+                    <select id="wheelSize">
+                        <option value="20">20 inches</option>
+                        <option value="24">24 inches</option>
+                        <option value="26">26 inches</option>
+                        <option value="27.5">27.5 inches</option>
+                        <option value="29" selected>29 inches</option>
+                    </select>
+                </div>
+
+                <div class="setting-card">
+                    <label for="markerColor">Marker Colour</label>
+
+                    <select id="markerColor">
+                        <option value="red">Red</option>
+                        <option value="green">Green</option>
+                        <option value="blue">Blue</option>
+                        <option value="yellow">Yellow</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="circumference">
+                <span>Wheel circumference</span>
+                <strong id="circumference">—</strong>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>VELOCITY · Your speed. Your journey.</p>
+        <p>Made with Python and JavaScript</p>
+    </footer>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
